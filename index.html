@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Library Management System</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <div>
+                <h2>Smart Library</h2>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <i class="fas fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="books">
+                <i class="fas fa-book"></i>
+                <span>Books</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="students">
+                <i class="fas fa-users"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="borrow">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Borrow & Return</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="categories">
+                <i class="fas fa-layer-group"></i>
+                <span>Categories</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="reports">
+                <i class="fas fa-chart-line"></i>
+                <span>Reports</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-link" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+            <div class="sidebar-footer">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Smart Library © 2026</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p>Welcome to your library management system</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-display" id="currentDate"></div>
+                <div class="admin-profile">
+                    <div class="admin-avatar">A</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Library Admin</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-banner">
+                <div>
+                    <h2>Welcome to Smart Library!</h2>
+                    <p>Manage your books, students and borrowing activities in one place.</p>
+                </div>
+                <i class="fas fa-book-reader banner-icon"></i>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div>
+                        <p>Total Books</p>
+                        <h2 id="totalBooks">0</h2>
+                        <small>Registered books</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <p>Total Students</p>
+                        <h2 id="totalStudents">0</h2>
+                        <small>Registered students</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div>
+                        <p>Borrowed Books</p>
+                        <h2 id="borrowedBooks">0</h2>
+                        <small>Currently borrowed</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <p>Available Books</p>
+                        <h2 id="availableBooks">0</h2>
+                        <small>Ready to borrow</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Recent Books</h3>
+                            <p>Latest books added to the library</p>
+                        </div>
+                        <button class="text-button" data-goto="books">View All</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Book Title</th>
+                                    <th>Author</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentBooksTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Library Overview</h3>
+                            <p>Current borrowing statistics</p>
+                        </div>
+                    </div>
+                    <div class="overview-content" id="overviewContent"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BOOKS PAGE -->
+        <section class="page" id="books">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Book Management</h2>
+                    <p>Add, update, search and manage library books.</p>
+                </div>
+                <button class="primary-btn" id="addBookBtn">
+                    <i class="fas fa-plus"></i> Add New Book
+                </button>
+            </div>
+
+            <div class="content-card">
+                <div class="toolbar">
+                    <input type="text" id="bookSearch" placeholder="Search books by title or author...">
+                    <select id="bookFilter">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Book ID</th>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Available</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="booksTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- STUDENTS PAGE -->
+        <section class="page" id="students">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Student Management</h2>
+                    <p>Register and manage library members.</p>
+                </div>
+                <button class="primary-btn" id="addStudentBtn">
+                    <i class="fas fa-plus"></i> Add Student
+                </button>
+            </div>
+
+            <div class="content-card">
+                <div class="toolbar">
+                    <input type="text" id="studentSearch" placeholder="Search students...">
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Department</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- BORROW AND RETURN PAGE -->
+        <section class="page" id="borrow">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Borrow & Return</h2>
+                    <p>Track borrowed books and returned books.</p>
+                </div>
+                <button class="primary-btn" id="borrowBookBtn">
+                    <i class="fas fa-plus"></i> Borrow a Book
+                </button>
+            </div>
+
+            <div class="stats-grid small-stats">
+                <div class="stat-card">
+                    <div class="stat-icon orange"><i class="fas fa-book-reader"></i></div>
+                    <div><p>Active Loans</p><h2 id="activeLoans">0</h2></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fas fa-undo"></i></div>
+                    <div><p>Returned Books</p><h2 id="returnedLoans">0</h2></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red"><i class="fas fa-clock"></i></div>
+                    <div><p>Overdue Books</p><h2 id="overdueLoans">0</h2></div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="toolbar">
+                    <input type="text" id="loanSearch" placeholder="Search by student or book...">
+                    <select id="loanFilter">
+                        <option value="">All Transactions</option>
+                        <option value="Borrowed">Borrowed</option>
+                        <option value="Returned">Returned</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Student</th>
+                                <th>Book</th>
+                                <th>Borrow Date</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="loansTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CATEGORIES PAGE -->
+        <section class="page" id="categories">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Book Categories</h2>
+                    <p>Organize and manage your library categories.</p>
+                </div>
+                <button class="primary-btn" id="addCategoryBtn">
+                    <i class="fas fa-plus"></i> Add Category
+                </button>
+            </div>
+
+            <div class="category-grid" id="categoryGrid"></div>
+
+        </section>
+
+        <!-- REPORTS PAGE -->
+        <section class="page" id="reports">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Library Reports</h2>
+                    <p>Review library activity and statistics.</p>
+                </div>
+                <button class="primary-btn" id="exportReportBtn">
+                    <i class="fas fa-download"></i> Export CSV
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fas fa-book"></i></div>
+                    <div><p>Total Books</p><h2 id="reportBooks">0</h2></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+                    <div><p>Total Students</p><h2 id="reportStudents">0</h2></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fas fa-undo"></i></div>
+                    <div><p>Total Returns</p><h2 id="reportReturns">0</h2></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange"><i class="fas fa-exchange-alt"></i></div>
+                    <div><p>Total Loans</p><h2 id="reportLoans">0</h2></div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Category Statistics</h3>
+                <div id="categoryReport"></div>
+            </div>
+
+        </section>
+
+        <!-- SETTINGS PAGE -->
+        <section class="page" id="settings">
+
+            <div class="page-heading">
+                <div>
+                    <h2>System Settings</h2>
+                    <p>Manage your library system information and data.</p>
+                </div>
+            </div>
+
+            <div class="content-card settings-card">
+                <h3>Library Information</h3>
+
+                <label>Library Name</label>
+                <input type="text" id="libraryName" value="Smart Library">
+
+                <label>Administrator Name</label>
+                <input type="text" id="adminName" value="Administrator">
+
+                <button class="primary-btn" id="saveSettingsBtn">Save Settings</button>
+            </div>
+
+            <div class="content-card settings-card danger-zone">
+                <h3>Data Management</h3>
+                <p>Export or reset your local library data.</p>
+                <button class="secondary-btn" id="backupBtn">
+                    <i class="fas fa-download"></i> Backup Data
+                </button>
+                <button class="danger-btn" id="resetDataBtn">
+                    <i class="fas fa-trash"></i> Reset All Data
+                </button>
+            </div>
+
+        </section>
+
+        <footer class="main-footer">
+            Smart Library Management System | Built with HTML, CSS & JavaScript
+        </footer>
+
+    </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="modalTitle">Add New Item</h2>
+            <button class="close-modal" id="closeModal">&times;</button>
+        </div>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div id="toast" class="toast"></div>
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
